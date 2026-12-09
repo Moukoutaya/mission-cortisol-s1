@@ -66,15 +66,15 @@ $('app').innerHTML= `<article>${bot}<small>ENQUÊTE 01 · BIOSTATISTIQUE</small>
 <h2>Entre dans le laboratoire</h2><p>Un rapport sur le cortisol est incomplet. Avec Pip, retrouve comment se répartissent les mesures de la promotion.</p>
 <h2>Choisis ton nom et ton prénom</h2><select id="student" style="width:100%" aria-label="Nom et prénom"><option value="">Sélectionner mon profil</option></select>
 <p>En séance, ton profil, tes réponses, tes points et tes temps sont transmis à ton enseignante.</p>
-<button class=go onclick="start(false)">Commencer →</button> <button onclick="start(true)">Essayer sans enregistrer</button>
-<p id=msg role=alert></p><details><summary>Espace enseignant</summary><input id=token type=password placeholder="Code privé"><button onclick="teacher()">Suivi</button></details>`
+<button class=go onclick="start()">Commencer →</button>
+<p id=msg role=alert></p>`
 roster.forEach((n,j)=>$('student').add(new Option(n,j+1)))}
 async function teacher(){if(busy)return;busy=true;try{code=$('token').value.trim();rows=await rpc();dashboard()}catch{$('msg').textContent='Accès refusé ou connexion indisponible.'}finally{busy=false}}
-async function start(test){
-if(busy)return;slot=test?1:Number($('student').value)
+async function start(){
+if(busy)return;slot=Number($('student').value)
 if(!slot){$('msg').textContent='Sélectionne ton nom.';return}
 busy=true
-try{code=test?'':crypto.randomUUID();who=test?'Essai libre':roster[slot-1];profile={nom:who,numero:slot}
+try{code=crypto.randomUUID();who=roster[slot-1];profile={nom:who,numero:slot}
 if(code)await sync(false,1)
 clock=Date.now();end=clock+1500000;draw();tick()
 }catch{$('msg').textContent='Accès impossible. Vérifie le code, la connexion ou si la séance est déjà terminée.'}finally{busy=false}}
@@ -108,5 +108,5 @@ for(let z of rows){let r=z.r||[],tr=line([z.numero,z.nom?z.prenom+' '+z.nom:'En 
 for(let [name,fn] of [['Voir',()=>alert(r.map(b=>'Q'+b.question+' · '+b.reponse+' · '+b.points+' pt').join('\n')||'En attente')]]){let b=document.createElement('button');b.textContent=name;b.onclick=fn;tr.insertCell().append(b)}}
 $('board').replaceChildren(t)}
 function csv(){let a=document.createElement('a'),data=[['Nom','Prénom','Question','Réponse','Points','Secondes'],...rows.flatMap(z=>(z.r||[]).map(b=>[z.nom,z.prenom,b.question,b.reponse,fmt(b.points),b.duree_secondes]))];a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(l=>l.map(v=>'"'+String(v).trim().replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download='Mission-S1.csv';a.click()}
-home()
+if(location.search==='?suivi'){$('app').innerHTML='<h2>Suivi privé · Mission Cortisol</h2><input id=token type=password aria-label="Code enseignant" placeholder="Code enseignant"><button class=go onclick="teacher()">Accéder au suivi</button><p id=msg role=alert></p>'}else home()
 </script></html>
