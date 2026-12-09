@@ -1,0 +1,112 @@
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>NutriStat · Fès</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:3vw;background:#eef4ef;color:#113e39;font:16px system-ui}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{margin-bottom:16px}b{letter-spacing:-.5px;font-size:21px}small{font-weight:650;letter-spacing:1px}main{background:white;border-radius:24px;padding:clamp(14px,4vw,38px);box-shadow:0 14px 40px #1347380d;animation:in .25s}article{background:#103f39;color:white;padding:6%;border-radius:22px;overflow:hidden;position:relative}h1{font:normal clamp(37px,6vw,65px)/1 Georgia;margin:24px 0}h2{font-size:clamp(19px,3vw,28px);letter-spacing:-.6px}button,input,select{font:inherit;color:inherit;border:1px solid #c9dbd5;background:white;border-radius:13px;padding:13px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,input:focus{outline:2px solid #43ac88}button.on,.go{background:#105e4e;color:white}article button{background:#cefa93;color:#153d33;border:none}footer{margin-top:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{text-align:left}p{line-height:1.5}progress{width:100%;accent-color:#11835d}table{width:100%;border-collapse:collapse}td,th{padding:5px;text-align:center;border-bottom:1px solid #e0ebe5}th{font-size:14px;background:#eff6f1}tr:focus-within{background:#dcffbd}td input{width:105px;padding:9px;text-align:center}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}.data{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.data button{padding:6px;font-size:14px}.data small{display:block;font-size:11px}aside{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}aside button{padding:9px}section:has(aside){display:grid;grid-template-columns:1fr minmax(235px,34%);gap:12px}output{display:block;padding:8px;background:#edf4ea;overflow-wrap:anywhere}svg{float:right;width:34%;max-width:240px}#rotate{display:none}@keyframes in{from{opacity:.4;transform:translateY(5px)}}@media(max-width:620px){.grid,section:has(aside){grid-template-columns:1fr}.data{grid-template-columns:repeat(4,1fr)}#rotate{display:block}svg{width:27%}th,td{padding:3px}}@media(max-height:500px){body{padding:6px}main{padding:10px}header,h2,footer,details{margin:4px 0}button,td input{padding:7px}td{padding:2px}}
+.ref{overflow:auto;margin:8px 0}.ref table{font-size:clamp(12px,2vw,16px);font-variant-numeric:tabular-nums;min-width:504px}.ref :is(td,th){padding:4px 2px;font-size:inherit}.ref th{background:#13564b;color:white}.ref tr:nth-child(even){background:#f1f7f4}.ref tfoot{font-weight:bold;background:#dff1df}.ref tr:hover{background:#e4ffbb}.ref tr>:first-child{position:sticky;left:0;background:#deeee8;color:#163b31}.ref th:first-child{background:#13564b;color:white}.ref caption{text-align:left;font-weight:600;padding:4px}@media(max-height:500px){.ref :is(td,th){padding:2px;font-size:12px}.ref~.grid{grid-template-columns:repeat(4,1fr)}.ref~h2{font-size:17px}}#warning{color:#993817;font-weight:600;margin-top:6px}button:disabled{opacity:.45}.ref td{overflow-wrap:anywhere}.ref table{table-layout:fixed}.ref th{overflow-wrap:anywhere}.ref caption{font-size:14px}section>*{min-width:0}td input{max-width:100%}button{touch-action:manipulation}#person{overflow-wrap:anywhere}
+@media(max-width:900px){body{padding:6px}main{padding:8px}.ref table{min-width:0}.ref th,.ref td{padding:3px 1px;font-size:13px}.ref th{font-size:12px}.ref th:first-child{width:14%}.ref th:nth-child(2){width:12%}.ref th:nth-child(4){width:18%}td input{width:82px}section table{table-layout:fixed}section th{overflow-wrap:anywhere}aside button{min-height:38px;padding:5px}.grid button{min-height:42px}}
+@media(max-width:555px){.ref table{min-width:0}.ref th,.ref td{font-size:clamp(11px,3.1vw,13px);padding:6px 0}.ref th{font-size:0}.ref th:after{font-size:13px;content:attr(data-symbol)}.ref:after{display:block;content:"xᵢ  Cortisol · nᵢ  Effectif · fᵢ  Fréquence · %  Pourcentage · Nᵢ  Effectif cumulé · Fᵢ  Fréquence cumulée";font-size:12px;line-height:1.5;padding:5px 0}}
+@media(orientation:landscape) and (min-width:520px) and (max-width:900px){section:has(aside){grid-template-columns:minmax(0,1fr) 39%;gap:6px}section th{font-size:12px}section td input{width:100%;padding:6px 2px}.ref~.grid{grid-template-columns:repeat(4,1fr);gap:5px}.ref~.grid button{padding:6px}.ref~h2{font-size:17px;margin:5px 0}}
+</style>
+<header><b>◒ NutriStat</b><small>FÈS • S1</small><span id=time>Quiz S1</span><button id=sound onclick="audioOn=!audioOn;this.textContent=audioOn?'Son actif':'Son coupé'">Son coupé</button></header>
+<main id=app></main><p style="text-align:center;font-size:13px">ISPITS de Fès · Diététique et Nutrition · Kenza Kassab</p>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>String(x).replace('.',','),types=['Qualitative nominale à plusieurs modalités non ordonnées','Qualitative ordinale','Qualitative binaire','Quantitative discrète','Quantitative continue']
+const Q=[
+['Quelle est la population étudiée ?','Les 15 personnes tirées au sort','Les 21 étudiants de la promotion','Tous les étudiants du Maroc',1],
+['Quel est l’échantillon initial ?','Les 15 étudiants tirés au sort','Les 21 étudiants','Les concentrations',0],
+['Quelle est l’unité statistique ?','La promotion','Le cortisol','Un étudiant',2],
+['Quelle variable mesure-t-on ?','Le nombre d’étudiants','La concentration de cortisol salivaire','La filière',1],
+['Une mesure donne 12,6 nmol/L. Que représente ce résultat ?','Une valeur de la variable','Un effectif','Une fréquence',0],
+...['Groupe sanguin ABO • A, B, AB, O','Satisfaction alimentaire • faible, moyenne, élevée','Petit-déjeuner pris ce matin • oui, non','Nombre de repas par jour • 2, 3, 4','Poids en kg • 54,2 ou 68,7','Cortisol salivaire en nmol/L • 8,3 ou 12,6'].map((q,i)=>[q,...types,[0,1,2,3,4,4][i]]),
+...Array(5).fill(null),
+['Combien ont exactement 12,6 nmol/L ?',6,7,9,16,1],
+['Combien ont au maximum 12,6 nmol/L ?',9,12,16,20,2],
+['Combien ont au moins 16,7 nmol/L ?',4,5,16,20,1],
+['Quel pourcentage a strictement moins de 12,6 nmol/L ?','28,57 %','33,33 %','42,86 %','76,19 %',2]]
+const x=[4.5,8.3,12.6,16.7,20.9],raw=[2,1,3,2,0,1,2,1,3,2,0,1,2,3,2,1,2,3,0,4,1],n=x.map((_,i)=>raw.filter(a=>a===i).length),N=n.map((_,i)=>n.slice(0,i+1).reduce((a,b)=>a+b)),f=n.map(v=>v/21),keys=[n,N,f,f.map(v=>100*v),N.map(v=>v/21)],labels=['Effectif (nᵢ)','Effectif cumulé (Nᵢ)','Fréquence (fᵢ)','Pourcentage (%)','Fréquence cumulée (Fᵢ)']
+let first=0,i=0,A=Q.map(q=>q?null:Array(5).fill('')),end=0,who='',audioOn=false,ctx,active=0,expr='',ans=0,calc=false
+document.addEventListener('click',()=>{if(audioOn){ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();g.gain.value=.035;o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.045)}})
+function tick(){if(!end)return;let t=Math.ceil((end-Date.now())/1000);if(t<=0){end=0;$('time').textContent='Temps indicatif écoulé';return}$('time').textContent=Math.floor(t/60)+' min '+String(t%60).padStart(2,'0')+' s'}setInterval(tick,500)
+function entry(j,h,unit=''){let v=A[j][h];return valid(v)?v.trim().replace('.',',')+unit:'—'}
+function valid(v){return typeof v==='string'&&/^(?:[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+)$/.test(v.trim())&&Number.isFinite(Number(v.replace(',','.')))}
+function missing(j){return Q[j]?(A[j]===null?0:-1):A[j].findIndex(v=>!valid(v))}
+function data(){if(i>=16)return '<div class="ref"><table><caption>Mes réponses · Cortisol salivaire (nmol/L)</caption><thead><tr><th data-symbol="xᵢ">Cortisol (xᵢ)<br>nmol/L</th><th data-symbol="nᵢ">Effectif<br>nᵢ</th><th data-symbol="fᵢ">Fréquence<br>fᵢ</th><th data-symbol="%">Pourcentage<br>%</th><th data-symbol="Nᵢ">Effectif cumulé<br>Nᵢ</th><th data-symbol="Fᵢ">Fréquence cumulée<br>Fᵢ</th></tr></thead><tbody>'+x.map((v,j)=>'<tr>'+[fmt(v),entry(11,j),entry(13,j),entry(14,j,' %'),entry(12,j),entry(15,j)].map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';return '<details '+(i===11?'open':'')+'><summary>21 mesures • nmol/L</summary><p>Touchez les observations pour les marquer pendant le décompte.</p><div class=data>'+raw.map((v,j)=>'<button onclick="this.classList.toggle(\'on\')"><small>E'+(j+1)+'</small>'+fmt(x[v])+'</button>').join('')+'</div></details>'}
+function draw(){let q=Q[i],k=i-11;active=0;expr='';$('app').innerHTML='<div class=row><small id=person></small><small>'+ (i<5?'CONCEPTS':i<11?'VARIABLES':i<16?'DISTRIBUTION':'INTERPRÉTATION')+' · '+(i+1)+' / 20</small></div><progress max=20 value='+(i+1)+'></progress>'+(i<5?'<p>Pour étudier le cortisol salivaire des 21 étudiants de S1 en Diététique et Nutrition à l’ISPITS de Fès, on tire au sort 15 étudiants.</p>':i<11?'<p>Choisissez le type de variable le plus précis.</p>':data())+(q?'<h2>'+q[0]+'</h2><div class=grid>'+q.slice(1,-1).map((v,j)=>'<button class="'+(A[i]===j?'on':'')+'" onclick="A[i]='+j+';draw()">'+String.fromCharCode(65+j)+' · '+v+'</button>').join('')+'</div>':table(k))+'<div id=warning role=alert></div><footer><button '+(i===first?'disabled':'')+' onclick="i--;draw()">← Retour</button><button class=go onclick="advance(this)">'+(i===19?'Terminer':'Suivant →')+'</button></footer>';$('person').textContent=who;if(calc&&!q)pad();mission()}
+function table(k){return '<div id=rotate>↻ Tournez le téléphone pour élargir le tableau.</div><div class=row><h2>'+labels[k]+'</h2><button onclick="calc=!calc;pad()">Calculatrice</button></div><small>'+['Comptez chaque valeur parmi les 21 mesures.','Cumulez de haut en bas.','N = 21 · 4 décimales','2 décimales · sans le signe %','Ordre croissant du cortisol · 4 décimales'][k]+'</small><section><table><tr><th>'+(k<3?'Cortisol (xᵢ) nmol/L':labels[2])+'</th>'+(k===1||k===2?'<th>'+labels[0]+'</th>':'')+'<th>'+labels[k]+'</th></tr>'+x.map((v,j)=>'<tr><td>'+(k<3?fmt(v):entry(13,j))+'</td>'+(k===1||k===2?'<td>'+entry(11,j)+'</td>':'')+'<td><input aria-label="Ligne '+(j+1)+'" placeholder="—" id=r'+j+' inputmode=decimal onfocus="active='+j+'" oninput="this.value=this.value.replace(/[^0-9.,]/g,&quot;&quot;);A[i]['+j+']=this.value" value="'+A[i][j].replace(/[^0-9.,]/g,'')+'"></td></tr>').join('')+'</table><div id=pad></div></section>'}
+function pad(){$('pad').innerHTML=calc?'<output id=out>0</output><aside>'+['AC','(',')','÷',7,8,9,'×',4,5,6,'−',1,2,3,'+',0,',','⌫','=','√','x²','%','Ans'].map(v=>'<button onclick="key(this.textContent)">'+v+'</button>').join('')+'</aside><button onclick="insert()">Insérer le résultat</button>':''}
+function compute(){let s=expr.replaceAll(',','.').replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-');if(!/^[0-9.+*/()-]+$/.test(s)||/\/\/|\/\*|\*\*/.test(s))throw Error();let v=Function('return ('+s+')')();if(!Number.isFinite(v))throw Error();return v}
+function key(v){try{if(v==='AC')expr='';else if(v==='⌫')expr=expr.slice(0,-1);else if(['=','√','x²','%'].includes(v)){let z=compute();ans=v==='√'?Math.sqrt(z):v==='x²'?z*z:v==='%'?z/100:z;expr=fmt(ans)}else expr+=v==='Ans'?fmt(ans):v;$('out').textContent=expr||'0'}catch{$('out').textContent='Vérifiez le calcul'}}
+function insert(){try{let v=compute();if(v<0)return;A[i][active]=$('r'+active).value=fmt(+v.toFixed([6,6,4,2,4][i-11]));expr='';$('out').textContent='Ligne '+(active+1)+' remplie'}catch{$('out').textContent='Calcul incomplet'}}
+function next(){let h=missing(i);if(h>=0){$('warning').textContent=Q[i]?'Choisissez une réponse pour continuer.':'Saisissez un nombre dans chaque case. Vérifiez la ligne '+(h+1)+'.';if(!Q[i])$('r'+h).focus();return}if(i<19){i++;draw()}else if(confirm('Valider et afficher la note ? Les réponses vides valent zéro.'))finish()}
+function score(){return Q.map((q,j)=>q?+(A[j]===q.at(-1)):keys[j-11].filter((v,h)=>{let a=A[j][h].trim().replace(',','.');return a!==''&&Math.abs(+a-v)<[1e-8,1e-8,.000051,.00501,.00011][j-11]}).length/5)}
+function finish(){if(A.slice(first).some((_,j)=>missing(j+first)>=0))return;end=0;$('time').textContent='Terminé';let s=score().slice(first);$('app').innerHTML='<article><small id=person></small><h1>'+fmt(+s.reduce((a,b)=>a+b).toFixed(1))+' / '+s.length+'</h1>Votre note</article><h2>Bilan par question</h2>'+s.map((v,l)=>{let j=l+first;return '<p>Q'+(j+1)+' · '+fmt(v)+' / 1 — '+(Q[j]?Q[j][1+Q[j].at(-1)]:keys[j-11].map(a=>fmt(+a.toFixed(j===14?2:4))).join(' • '))+'</p>'}).join('')+'<button onclick="location.reload()">Recommencer</button> <button onclick="save()">Exporter les réponses CSV</button>';$('person').textContent=who}
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffProfil;Question;Réponse;Points\n'+score().map((v,j)=>[who.replace(/[^\p{L} ]/gu,'').trim(),j+1,Q[j]?Q[j][A[j]===null?0:A[j]+1]&&A[j]!==null?Q[j][A[j]+1]:'':A[j].join(' | ').replace(/[^0-9., |]/g,''),fmt(v)].join(';')).join('\n')],{type:'text/csv'}));a.download='NutriStat.csv';a.click()}
+</script><script>const roster=["ABDELLAOUI RKIA", "ALOUY FATIMA ZAHRA", "BEYDA MERYEM", "BOUCHIBA YASMINE", "BOUCHRIT MOHAMMED", "EL AMRANI EL BACHA MAHA", "EL GNAOUI MERYEM", "EL GUICH JAMILA", "EL HAMDANI SARA", "EL KOUBA FATIMA ZAHRA", "EL MOUHIB WALID", "EL MOUTAFAKKIR HAFSA", "HLAL ZAINAB", "MARHFOUR OUIAME", "MELLOUKI DOUAE", "MERRADOU FATIMA EZZAHRAE", "MOUSMI FATIMA ZAHRA", "ROUIJAL MALAK", "SABAR FIRDAOUS", "YAAGOUBI MAROUA", "NABIL IBRAHIM ABAKAR"];
+let code='',profile={},slot=1,clock=0,durations=Array(20).fill(0),rows=[],busy=false
+const style=document.createElement('style')
+style.textContent=`
+body{background:radial-gradient(circle at top left,#d7ffeb,transparent 50%),#f0edff;color:#21264c}
+article{background:radial-gradient(circle at 86% 30%,#6454bf,transparent 42%),#222153}
+article h1{font:900 clamp(34px,6vw,66px)/1 system-ui;letter-spacing:-2px}
+.go,button.on{background:#5841c5;box-shadow:0 4px #332584}button:active{transform:translateY(3px)}
+.track{display:flex;gap:5px;margin:12px 0}.track span{flex:1;padding:9px 2px;border-radius:10px;background:#efedf8;text-align:center;font-size:clamp(10px,2vw,14px);font-weight:bold}
+.track .now{background:#4334a4;color:white}.track .done{background:#adf4d9}
+.guide{background:#fff3d7;padding:12px;border-radius:15px;margin:12px 0}
+.lab{float:right;width:32%;animation:float 3s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-6px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+form input{width:100%;margin:5px 0}form button{margin:8px 4px 5px 0}
+#board{overflow:auto}#board table{min-width:600px}#board td{font-size:14px}
+`;document.head.append(style)
+const bot='<svg class="lab" viewBox="0 0 160 165" aria-hidden="true"><circle cx="80" cy="80" r="74" fill="#ffffff18"/><path d="M60 24v43L22 126q-7 19 14 19h88q21 0 14-19L100 67V24Z" fill="#ccf7ff" stroke="white" stroke-width="6"/><path d="M51 89Q76 78 109 89l23 39q4 11-10 11H38q-14 0-10-11Z" fill="#36dbb0"/><path d="M53 23h54" stroke="#ffce68" stroke-linecap="round" stroke-width="15"/><g fill="#242357"><circle cx="62" cy="106" r="6"/><circle cx="98" cy="106" r="6"/></g><path d="M70 118q10 11 20 0" fill="none" stroke="#242357" stroke-width="4"/><g fill="#83f4d4"><circle cx="124" cy="47" r="8"/><circle cx="140" cy="21" r="5"/></g></svg>'
+async function rpc(d=null){
+let r=await fetch('https://gqvllfgharucfnfpgfmf.supabase.co/rest/v1/rpc/jeu_s1',{method:'POST',headers:{apikey:'sb_publishable_EZH26QONICJ01qZOpr8HMA_Sxs6d5tn','Content-Type':'application/json'},body:JSON.stringify({c:code,d}),signal:AbortSignal.timeout(10000)})
+if(!r.ok)throw Error();return r.json()}
+function home(){
+$('app').innerHTML= `<article>${bot}<small>ENQUÊTE 01 · BIOSTATISTIQUE</small><h1>Mission<br><span style="color:#88ffdb">Cortisol</span></h1>21 mesures fictives · 20 défis · 25 min</article>
+<h2>Entre dans le laboratoire</h2><p>Un rapport sur le cortisol est incomplet. Avec Pip, retrouve comment se répartissent les mesures de la promotion.</p>
+<h2>Choisis ton nom et ton prénom</h2><select id="student" style="width:100%" aria-label="Nom et prénom"><option value="">Sélectionner mon profil</option></select>
+<p>En séance, ton profil, tes réponses, tes points et tes temps sont transmis à ton enseignante.</p>
+<button class=go onclick="start(false)">Commencer →</button> <button onclick="start(true)">Essayer sans enregistrer</button>
+<p id=msg role=alert></p><details><summary>Espace enseignant</summary><input id=token type=password placeholder="Code privé"><button onclick="teacher()">Suivi</button></details>`
+roster.forEach((n,j)=>$('student').add(new Option(n,j+1)))}
+async function teacher(){if(busy)return;busy=true;try{code=$('token').value.trim();rows=await rpc();dashboard()}catch{$('msg').textContent='Accès refusé ou connexion indisponible.'}finally{busy=false}}
+async function start(test){
+if(busy)return;slot=test?1:Number($('student').value)
+if(!slot){$('msg').textContent='Sélectionne ton nom.';return}
+busy=true
+try{code=test?'':crypto.randomUUID();who=test?'Essai libre':roster[slot-1];profile={nom:who,numero:slot}
+if(code)await sync(false,1)
+clock=Date.now();end=clock+1500000;draw();tick()
+}catch{$('msg').textContent='Accès impossible. Vérifie le code, la connexion ou si la séance est déjà terminée.'}finally{busy=false}}
+function mission(){
+let m=i<5?0:i<11?1:i<16?2:3
+$('app').insertAdjacentHTML('afterbegin','<div class=track>'+['Enquête','Variables','Calculs','Verdict'].map((v,j)=>'<span class="'+(j<m?'done':j===m?'now':'')+'">'+(j<m?'✓ ':'')+v+'</span>').join('')+'</div>')
+let tip=['Distingue la promotion entière du groupe tiré au sort.','Une catégorie peut-elle être classée ? Une mesure peut-elle prendre des décimales ?','Nous avons maintenant les 21 mesures. Ta valeur fictive est de '+fmt(x[raw[slot-1]])+' nmol/L.','Compare les expressions « exactement », « au moins » et « au maximum ».'][m]
+$('person').parentElement.insertAdjacentHTML('afterend','<div class=guide>⚗ Pip · '+tip+' <button onclick="hint()">Indice</button><div id=help></div></div>')
+if(i>=12){let vals=A[11].map(Number);$('help').parentElement.insertAdjacentHTML('afterend','<details open><summary>Ton graphique · effectifs</summary>'+vals.map((v,h)=>'<div>'+fmt(x[h])+' <meter min=0 max=21 value="'+v+'"></meter> '+v+'</div>').join('')+'</details>')}
+}
+function hint(){$('help').textContent=([ 'Qui cherche-t-on à décrire ?','Qui a été sélectionné ?','À qui correspond une ligne ?','Que mesure-t-on chez chaque personne ?','Distingue la mesure du phénomène étudié.'][i]||['Compte les occurrences de chaque valeur.','Additionne les effectifs jusqu’à la ligne courante.','Divise chaque effectif par 21.','Multiplie la fréquence par 100.','Divise l’effectif cumulé par 21.'][i-11]|| (i<11?'Distingue dénombrement, mesure et catégorie.':'Repère les lignes concernées avant d’additionner.'))}
+async function sync(fin,q){
+let s=score();await rpc({...profile,q,fin,r:A.flatMap((a,j)=>missing(j)<0?[{question:j+1,reponse:Q[j]?Q[j][a+1]:a,points:s[j],duree_secondes:durations[j]}]:[])})}
+async function advance(btn){
+if(busy)return;if(missing(i)>=0)return next()
+let last=i===19;if(last&&!confirm('Valider et afficher la note ?'))return
+busy=true;btn.disabled=true;let j=i;durations[j]+=Math.round((Date.now()-clock)/1000)
+try{if(code){$('app').inert=true;await sync(last,Math.min(20,j+2))}
+if(last){finish();$('app').insertAdjacentHTML('afterbegin','<h2>🏅 Enquête terminée · 4 missions</h2>')}else{i++;draw();if([5,11,16].includes(i))$('app').insertAdjacentHTML('afterbegin','<div class=guide>🏅 Mission accomplie ! Étape suivante débloquée.</div>')}
+window.scrollTo(0,0)
+}catch{$('warning').textContent='Enregistrement non confirmé. Vérifie ta connexion et réessaie.'}finally{clock=Date.now();busy=false;btn.disabled=false;$('app').inert=false}}
+function dashboard(){
+$('app').innerHTML='<h2>Suivi privé · Mission Cortisol</h2><button onclick="location.reload()">Quitter</button> <button onclick="csv()">Exporter CSV</button><p id=status></p><div id=board></div>'
+render();setInterval(async()=>{try{rows=await rpc();render()}catch{$('status').textContent='Connexion interrompue · dernières données conservées'}},5000)}
+function render(){
+$('status').textContent=rows.filter(z=>z.nom).length+' tentatives · '+rows.filter(z=>z.fin).length+' terminés · '+new Date().toLocaleTimeString()
+let t=document.createElement('table')
+function line(arr){let tr=t.insertRow();for(let v of arr)tr.insertCell().textContent=v;return tr}
+line(['N°','Étudiant','Question','Points','Réponses'])
+for(let z of rows){let r=z.r||[],tr=line([z.numero,z.nom?z.prenom+' '+z.nom:'En attente',z.fin?'Fini':z.q||'—',fmt(+r.reduce((a,b)=>a+b.points,0).toFixed(2))])
+for(let [name,fn] of [['Voir',()=>alert(r.map(b=>'Q'+b.question+' · '+b.reponse+' · '+b.points+' pt').join('\n')||'En attente')]]){let b=document.createElement('button');b.textContent=name;b.onclick=fn;tr.insertCell().append(b)}}
+$('board').replaceChildren(t)}
+function csv(){let a=document.createElement('a'),data=[['Nom','Prénom','Question','Réponse','Points','Secondes'],...rows.flatMap(z=>(z.r||[]).map(b=>[z.nom,z.prenom,b.question,b.reponse,fmt(b.points),b.duree_secondes]))];a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(l=>l.map(v=>'"'+String(v).trim().replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download='Mission-S1.csv';a.click()}
+home()
+</script></html>
