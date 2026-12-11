@@ -68,13 +68,14 @@ async function rpc(d=null){
 let r=await fetch('https://gqvllfgharucfnfpgfmf.supabase.co/rest/v1/rpc/jeu_s1',{method:'POST',headers:{apikey:'sb_publishable_EZH26QONICJ01qZOpr8HMA_Sxs6d5tn','Content-Type':'application/json'},body:JSON.stringify({c:code,d}),signal:AbortSignal.timeout(10000)})
 if(!r.ok)throw Error();return r.json()}
 function home(){
-$('app').innerHTML= `<article><span class="avatar" role="img" aria-label="Lina, diététicienne en blouse avec son carnet">👩🏽‍⚕️<span class="book">📒</span></span><small>ENQUÊTE 01 · BIOSTATISTIQUE</small><h1>Mission<br><span style="color:#88ffdb">Cortisol</span></h1>21 mesures fictives · 20 défis · 25 min</article>
-<h2>Entre dans le laboratoire</h2><p>Un rapport sur le cortisol est incomplet. Avec Lina, retrouve comment se répartissent les mesures de la promotion.</p>
-<p>Touche un tube pour examiner la paillasse de Lina.</p><div class="rack"><button aria-pressed="false" onclick="liftTube(this)">4,5</button><button aria-pressed="false" onclick="liftTube(this)">12,6</button><button aria-pressed="false" onclick="liftTube(this)">20,9</button></div><p id="touch-note" aria-live="polite">Concentration fictive en nmol/L</p><h2>Choisis ton nom et ton prénom</h2><select id="student" style="width:100%" aria-label="Nom et prénom"><option value="">Sélectionner mon profil</option></select>
+$('app').innerHTML= `<article><span class="avatar" role="img" aria-label="Lina, diététicienne en blouse avec son carnet">👩🏽‍⚕️<span class="book">📒</span></span><small>ENQUÊTE 01 · BIOSTATISTIQUE</small><h1>Mission<br><span style="color:#88ffdb">Cortisol</span></h1>20 questions · 25 min · Cortisol salivaire</article>
+<h2 id="bonjour" aria-live="polite">Bienvenue au laboratoire !</h2><p>Je suis Lina, ta diététicienne. Choisis ton nom pour commencer le quiz.</p><label for="student">Nom et prénom</label><select id="student" style="width:100%" aria-label="Nom et prénom"><option value="">Sélectionner mon profil</option></select>
 <p>En séance, ton profil, tes réponses, tes points et tes temps sont transmis à ton enseignante.</p>
-<button class=go onclick="start()">Commencer →</button>
+<button class=go id="depart" disabled onclick="start()">Commencer le quiz →</button>
 <p id=msg role=alert></p>`
-roster.forEach((n,j)=>$('student').add(new Option(n,j+1)))}
+roster.forEach((n,j)=>$('student').add(new Option(n,j+1)))
+$('student').onchange=()=>{const selected=$('student').selectedIndex>0;$('depart').disabled=!selected;$('bonjour').textContent=selected?'Bienvenue, '+$('student').selectedOptions[0].text+' !':'Bienvenue au laboratoire !';if(selected&&!reduced.matches)document.querySelector('.avatar').animate([{transform:'rotate(0)'},{transform:'rotate(-8deg)'},{transform:'rotate(0)'}],{duration:400})}}
+
 async function teacher(){if(busy)return;busy=true;try{code=$('token').value.trim();rows=await rpc();dashboard()}catch{$('msg').textContent='Accès refusé ou connexion indisponible.'}finally{busy=false}}
 async function start(){
 if(busy)return;slot=Number($('student').value)
